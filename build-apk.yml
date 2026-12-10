@@ -1,0 +1,28 @@
+name: Build AgroPOS HSPA Bridge APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'android-hspa-bridge/**'
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Build Debug APK
+        working-directory: android-hspa-bridge
+        run: gradle assembleDebug
+      - name: Upload AgroPOS-HSPA-Bridge.apk
+        uses: actions/upload-artifact@v4
+        with:
+          name: AgroPOS-HSPA-Bridge-APK
+          path: android-hspa-bridge/app/build/outputs/apk/debug/app-debug.apk
