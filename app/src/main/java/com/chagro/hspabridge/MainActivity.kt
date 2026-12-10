@@ -662,7 +662,7 @@ class MainActivity : AppCompatActivity() {
             "Silent SMS App: ${if (smsSilent) "ON" else "Tap 'Silent SMS Role'"} | " +
             "Call Screening: ${if (callScreen) "ON" else "Tap 'Silent Calls Role'}\n" +
             "Hide Call Screen: ${if (dialerSilent) "ON" else "Optional"} | " +
-            "Notif Shield: ${if (notifShield) "ON" else "Optional"} | DND Mute: ${if (dndOk) "ON" else "Off"}"
+            "Notif Shield: ${if (notifShield) "ON" else "Optional"} | DND Mute: ${if (dndOk) "ON" else "Off"}
     }
 
     private fun appendLog(line: String) {
@@ -671,4 +671,4 @@ class MainActivity : AppCompatActivity() {
         while (logLines.size > 40) logLines.removeLast()
         tvLog.text = logLines.joinToString("\n")
     }
-}
+
